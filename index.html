@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'"
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Burak Ergül — Bilgi Teknolojileri Uzmanı | Portfolyo &amp; CV</title>
+  <meta
+    name="description"
+    content="Burak Ergül — 2011'den bu yana Bilgi Teknolojileri Uzmanı. Microsoft sistem yönetimi, sanallaştırma, modern web geliştirme, Claude/Gemini AI projeleri ve dijital medya."
+  />
+  <meta name="theme-color" content="#060913" />
+
+  <!-- Sosyal Medya / Instagram / WhatsApp Link Önizleme (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Burak Ergül — Bilgi Teknolojileri Uzmanı" />
+  <meta
+    property="og:description"
+    content="Dijital CV &amp; Portfolyo | Microsoft Sistem, Sanallaştırma, Web, AI &amp; YouTube"
+  />
+  <meta property="og:image" content="profil.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Profil Fotoğrafı Öncelikli Yükleme -->
+  <link rel="preload" as="image" href="profil.jpg" />
+
+  <!-- Modern SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23060913'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f8fafc' font-family='monospace' font-weight='700' font-size='26'%3EBE%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Üst Kaydırma İlerleme Çubuğu -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Hareketli Ağ Parçacık Kanvası + Ortam Parıltıları -->
+  <canvas id="networkCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navigasyon -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Ana Sayfa">
+        <span class="brand-mark" id="navInitials">BE</span>
+        <span class="brand-name" id="navName">Burak Ergül</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Ana Menü">
+        <a href="#about" data-i18n="nav.about">Hakkımda</a>
+        <a href="#skills" data-i18n="nav.skills">Yetkinlikler</a>
+        <a href="#experience" data-i18n="nav.experience">Deneyim</a>
+        <a href="#projects" data-i18n="nav.projects">Projeler</a>
+        <a href="#certifications" data-i18n="nav.certifications">Eğitim &amp; Sertifika</a>
+        <a href="#contact" data-i18n="nav.contact">İletişim</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Dil Seçimi">
+          <button type="button" class="lang-btn active" data-lang="tr">TR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Menüyü Aç/Kapat"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil Menü Çekmecesi -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav">
+      <a href="#about" data-i18n="nav.about">Hakkımda</a>
+      <a href="#skills" data-i18n="nav.skills">Yetkinlikler</a>
+      <a href="#experience" data-i18n="nav.experience">Deneyim</a>
+      <a href="#projects" data-i18n="nav.projects">Projeler</a>
+      <a href="#certifications" data-i18n="nav.certifications">Eğitim &amp; Sertifika</a>
+      <a href="#contact" data-i18n="nav.contact">İletişim</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- HERO / PROFİL VİTRİNİ -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-top-row">
+            <div class="avatar-ring" id="avatarContainer">
+              <div class="avatar-inner" id="avatarInner">
+                <img src="profil.jpg" alt="Burak Ergül" width="112" height="112" />
+              </div>
+            </div>
+            <div class="availability-pill" id="availabilityPill">
+              <span class="pulse-dot" id="availabilityDot"></span>
+              <span id="availabilityText">Turkcell Global Bilgi • Ankara Bölge IT Uzmanı</span>
+            </div>
+          </div>
+
+          <h1 class="hero-name" id="heroName">Burak Ergül</h1>
+
+          <!-- Sabit tek satır: uzun yazılarda bile kesinlikle alt satıra kaymaz -->
+          <div class="typing-line" aria-live="polite">
+            <span class="prompt-symbol" aria-hidden="true">&gt;_</span>
+            <span class="typing-text" id="typingText">Bilgi Teknolojileri Uzmanı</span>
+            <span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-bio" id="heroBio"></p>
+
+          <div class="hero-cta-group">
+            <a
+              href="https://wa.me/905325552096"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              id="primaryCtaLink"
+            >
+              <span class="btn-icon" data-icon="whatsapp"></span>
+              <span id="primaryCtaText">WhatsApp'tan Ulaş</span>
+            </a>
+            <button type="button" class="btn btn-glass" id="cvActionBtn">
+              <span class="btn-icon" data-icon="download"></span>
+              <span id="cvCtaText">CV İndir / PDF</span>
+            </button>
+            <button type="button" class="btn btn-icon-label" id="copyEmailBtn">
+              <span class="btn-icon" data-icon="copy"></span>
+              <span id="copyEmailText">E-postayı Kopyala</span>
+            </button>
+          </div>
+
+          <!-- Hızlı İletişim Kanalları -->
+          <div class="hero-socials" id="heroSocials"></div>
+        </div>
+
+        <!-- Sağ Sütun: İnteraktif 3 Sekmeli IT & AI Sistem Kartı -->
+        <aside class="hero-visual reveal delay-1">
+          <div class="glass-card terminal-card spotlight-card">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="terminal-tabs" id="terminalTabs" role="tablist" aria-label="Profil Görünümleri"></div>
+              <span class="terminal-live">LIVE</span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-code" id="terminalCode" role="tabpanel"></div>
+
+              <div class="system-metrics">
+                <div class="metric-row">
+                  <span class="metric-label" id="statusLabel">DURUM</span>
+                  <span class="metric-value online">
+                    <span class="mini-dot"></span>
+                    <span id="statusValue">Aktif • Ankara</span>
+                  </span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label" id="focusLabel">UZMANLIK</span>
+                  <span class="metric-value" id="focusValue">Sistem • Web • AI • Dijital Medya</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-label" id="locationLabel">KONUM</span>
+                  <span class="metric-value" id="locationValue">Ankara, Türkiye</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- İstatistik Şeridi -->
+      <div class="container">
+        <div class="stats-grid reveal delay-2" id="statsGrid"></div>
+      </div>
+    </section>
+
+    <!-- HAKKIMDA & UZMANLIK ALANLARI -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" id="aboutTag">01 // HAKKIMDA</span>
+          <h2 class="section-title" id="aboutTitle"></h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-text glass-card spotlight-card reveal" id="aboutParagraphs"></div>
+          <div class="highlights-grid" id="highlightsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEKNİK YETKİNLİKLER -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" id="skillsTag">02 // YETKİNLİKLER</span>
+          <h2 class="section-title" id="skillsTitle"></h2>
+          <p class="section-subtitle" id="skillsSubtitle"></p>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+
+        <!-- Teknoloji Etiket Bulutu -->
+        <div class="tech-cloud reveal" id="techCloud"></div>
+      </div>
+    </section>
+
+    <!-- İŞ DENEYİMİ TIMELINE -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" id="experienceTag">03 // KARİYER YOLCULUĞU</span>
+          <h2 class="section-title" id="experienceTitle"></h2>
+        </div>
+
+        <div class="timeline" id="experienceTimeline"></div>
+      </div>
+    </section>
+
+    <!-- ÖNE ÇIKAN PROJELER -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" id="projectsTag">04 // PROJELER</span>
+          <h2 class="section-title" id="projectsTitle"></h2>
+          <p class="section-subtitle" id="projectsSubtitle"></p>
+        </div>
+
+        <div class="project-filters reveal" id="projectFilters" role="tablist"></div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SERTİFİKALAR & EĞİTİM -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" id="certificationsTag">05 // SERTİFİKALAR &amp; EĞİTİM</span>
+          <h2 class="section-title" id="certificationsTitle"></h2>
+        </div>
+
+        <div class="credentials-layout">
+          <div class="credential-column">
+            <h3 class="credential-col-title" id="certsSubheading">Sertifikalar &amp; Uzmanlık Programları</h3>
+            <div class="certs-list" id="certsList"></div>
+          </div>
+          <div class="credential-column">
+            <h3 class="credential-col-title" id="eduSubheading">Üniversite Eğitimi</h3>
+            <div class="edu-list" id="eduList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM & HIZLI BAĞLANTILAR -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="glass-card contact-card spotlight-card reveal">
+          <div class="contact-info">
+            <span class="section-tag" id="contactTag">06 // İLETİŞİM</span>
+            <h2 class="section-title" id="contactTitle"></h2>
+            <p class="section-subtitle" id="contactSubtitle"></p>
+
+            <div class="contact-actions" id="contactActions"></div>
+          </div>
+
+          <div class="contact-links-box">
+            <h3 class="quick-links-title" id="quickLinksTitle">Doğrudan İletişim Kanalları</h3>
+            <div class="quick-links-list" id="quickLinksList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        &copy; <span id="currentYear"></span> <span id="footerName">Burak Ergül</span> —
+        <span id="footerText">Bilgi Teknolojileri Uzmanı • Dijital CV &amp; Portfolyo</span>
+      </p>
+      <a href="#top" class="back-to-top" id="backToTop">
+        <span id="backToTopText">Yukarı</span>
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Sabit Hızlı WhatsApp Butonu -->
+  <a
+    href="https://wa.me/905325552096"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-whatsapp"
+    id="floatingWhatsapp"
+    aria-label="WhatsApp ile iletişime geç"
+    title="WhatsApp"
+  >
+    <span class="floating-wa-icon" data-icon="whatsapp"></span>
+    <span class="floating-wa-label">WhatsApp</span>
+  </a>
+
+  <!-- Bildirim Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
