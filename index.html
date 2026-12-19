@@ -120,7 +120,7 @@
             </div>
             <div class="availability-pill" id="availabilityPill">
               <span class="pulse-dot" id="availabilityDot"></span>
-              <span id="availabilityText">Turkcell Global Bilgi • Ankara Bölge IT Uzmanı</span>
+              <span id="availabilityText">Ankara • IT Uzmanı</span>
             </div>
           </div>
 
@@ -144,55 +144,35 @@
               id="primaryCtaLink"
             >
               <span class="btn-icon" data-icon="whatsapp"></span>
-              <span id="primaryCtaText">WhatsApp'tan Ulaş</span>
+              <span id="primaryCtaText">WhatsApp</span>
             </a>
             <button type="button" class="btn btn-glass" id="cvActionBtn">
               <span class="btn-icon" data-icon="download"></span>
-              <span id="cvCtaText">CV İndir / PDF</span>
-            </button>
-            <button type="button" class="btn btn-icon-label" id="copyEmailBtn">
-              <span class="btn-icon" data-icon="copy"></span>
-              <span id="copyEmailText">E-postayı Kopyala</span>
+              <span id="cvCtaText">CV / PDF</span>
             </button>
           </div>
 
-          <!-- Hızlı İletişim Kanalları -->
-          <div class="hero-socials" id="heroSocials"></div>
+          <!-- Tek Satır Sade İkincil İletişim -->
+          <div class="hero-quick-meta">
+            <button type="button" class="quick-meta-link" id="copyEmailBtn">
+              <span class="quick-meta-icon" data-icon="copy"></span>
+              <span id="copyEmailText">E-posta Kopyala</span>
+            </button>
+            <span class="meta-sep" aria-hidden="true">•</span>
+            <a href="tel:+905325552096" class="quick-meta-link" id="heroPhoneLink">
+              <span class="quick-meta-icon" data-icon="phone"></span>
+              <span id="heroPhoneText">+90 532 555 20 96</span>
+            </a>
+          </div>
         </div>
 
-        <!-- Sağ Sütun: İnteraktif 3 Sekmeli IT & AI Sistem Kartı -->
+        <!-- Sağ Sütun: Temiz, Mobil Uyumlu 3 Sekmeli Özet Profil Kartı -->
         <aside class="hero-visual reveal delay-1">
-          <div class="glass-card terminal-card spotlight-card">
-            <div class="terminal-header">
-              <div class="terminal-dots" aria-hidden="true">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-              </div>
-              <div class="terminal-tabs" id="terminalTabs" role="tablist" aria-label="Profil Görünümleri"></div>
-              <span class="terminal-live">LIVE</span>
+          <div class="glass-card profile-summary-card spotlight-card">
+            <div class="summary-header">
+              <div class="summary-tabs" id="terminalTabs" role="tablist" aria-label="Profil Sekmeleri"></div>
             </div>
-            <div class="terminal-body">
-              <div class="terminal-code" id="terminalCode" role="tabpanel"></div>
-
-              <div class="system-metrics">
-                <div class="metric-row">
-                  <span class="metric-label" id="statusLabel">DURUM</span>
-                  <span class="metric-value online">
-                    <span class="mini-dot"></span>
-                    <span id="statusValue">Aktif • Ankara</span>
-                  </span>
-                </div>
-                <div class="metric-row">
-                  <span class="metric-label" id="focusLabel">UZMANLIK</span>
-                  <span class="metric-value" id="focusValue">Sistem • Web • AI • Dijital Medya</span>
-                </div>
-                <div class="metric-row">
-                  <span class="metric-label" id="locationLabel">KONUM</span>
-                  <span class="metric-value" id="locationValue">Ankara, Türkiye</span>
-                </div>
-              </div>
-            </div>
+            <div class="summary-body" id="terminalCode" role="tabpanel"></div>
           </div>
         </aside>
       </div>
@@ -315,20 +295,6 @@
       </a>
     </div>
   </footer>
-
-  <!-- Sabit Hızlı WhatsApp Butonu -->
-  <a
-    href="https://wa.me/905325552096"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="floating-whatsapp"
-    id="floatingWhatsapp"
-    aria-label="WhatsApp ile iletişime geç"
-    title="WhatsApp"
-  >
-    <span class="floating-wa-icon" data-icon="whatsapp"></span>
-    <span class="floating-wa-label">WhatsApp</span>
-  </a>
 
   <!-- Bildirim Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

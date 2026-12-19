@@ -102,7 +102,7 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
   }
 
-  // ---- Interactive 3-Tab Terminal Card ----
+  // ---- Interactive 3-Tab Clean Executive Summary Card ----
   function renderTerminal() {
     const tabs = PORTFOLIO_DATA.terminalTabs[currentLang] || [];
     if (!tabs.length) return;
@@ -116,7 +116,7 @@
         (tb) => `
       <button
         type="button"
-        class="terminal-tab ${tb.id === activeTerminalTab ? "active" : ""}"
+        class="summary-tab ${tb.id === activeTerminalTab ? "active" : ""}"
         data-tab="${escapeHtml(tb.id)}"
         role="tab"
         aria-selected="${tb.id === activeTerminalTab}"
@@ -124,34 +124,23 @@
       )
       .join("");
 
-    tabsEl.querySelectorAll(".terminal-tab").forEach((btn) => {
+    tabsEl.querySelectorAll(".summary-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeTerminalTab = btn.dataset.tab;
         renderTerminal();
       });
     });
 
-    const allowedClasses = new Set([
-      "code-string",
-      "code-success",
-      "code-accent",
-      "code-number",
-    ]);
+    const allowedAccents = new Set(["success", "cyan", "indigo"]);
 
-    $("terminalCode").innerHTML = currentTab.lines
-      .map((line) => {
-        if (line.type === "brace") {
-          return `<div class="code-line"><span class="code-brace">${escapeHtml(line.text)}</span></div>`;
-        }
-        if (line.type === "comment") {
-          return `<div class="code-line"><span class="code-comment">${escapeHtml(line.text)}</span></div>`;
-        }
-        if (line.type === "cmd") {
-          return `<div class="code-line"><span class="code-cmd-key">${escapeHtml(line.key)}:</span> <span class="code-cmd-val">${escapeHtml(line.val)}</span></div>`;
-        }
-        const cls = allowedClasses.has(line.cls) ? line.cls : "code-string";
-        const comma = line.last ? "" : ",";
-        return `<div class="code-line indent"><span class="code-key">"${escapeHtml(line.key)}"</span>: <span class="${cls}">${escapeHtml(line.val)}</span>${comma}</div>`;
+    $("terminalCode").innerHTML = (currentTab.rows || [])
+      .map((row) => {
+        const accentCls = allowedAccents.has(row.accent) ? ` accent-${row.accent}` : "";
+        return `
+      <div class="summary-row">
+        <span class="summary-key">${escapeHtml(row.key)}</span>
+        <span class="summary-val${accentCls}">${escapeHtml(row.val)}</span>
+      </div>`;
       })
       .join("");
   }
@@ -207,21 +196,18 @@
     $("availabilityText").textContent = data.profile.availability[lang];
     $("availabilityDot").classList.toggle("inactive", !data.profile.availability.active);
 
-    // Floating WhatsApp & Hero Primary CTA sync
+    // Hero Primary CTA & Quick Meta sync
     const cleanWa = String(data.profile.whatsapp || "").replace(/\D/g, "");
-    const floatingWa = $("floatingWhatsapp");
-    if (floatingWa) {
-      if (cleanWa) {
-        floatingWa.href = `https://wa.me/${cleanWa}`;
-        floatingWa.style.display = "inline-flex";
-      } else {
-        floatingWa.style.display = "none";
-      }
-    }
-
     const primaryCtaLink = $("primaryCtaLink");
     if (primaryCtaLink && cleanWa) {
       primaryCtaLink.href = `https://wa.me/${cleanWa}`;
+    }
+
+    const heroPhoneLink = $("heroPhoneLink");
+    const heroPhoneText = $("heroPhoneText");
+    if (heroPhoneLink && heroPhoneText && data.profile.phone) {
+      heroPhoneLink.href = safeUrl(`tel:${data.profile.phone.replace(/\s+/g, "")}`);
+      heroPhoneText.textContent = data.profile.phone;
     }
 
     // Hero Texts
@@ -231,27 +217,8 @@
     $("cvCtaText").textContent = t.hero.cvCta;
     $("copyEmailText").textContent = t.hero.copyEmail;
 
-    // Terminal Card & System Metrics
+    // Clean Executive Summary Card
     renderTerminal();
-    $("statusLabel").textContent = t.hero.statusLabel;
-    $("statusValue").textContent = t.hero.statusValue;
-    $("focusLabel").textContent = t.hero.focusLabel;
-    $("focusValue").textContent = t.hero.focusValue;
-    $("locationLabel").textContent = t.hero.locationLabel;
-    $("locationValue").textContent = data.profile.location[lang];
-
-    // Hero Social Pills
-    $("heroSocials").innerHTML = data.socials
-      .map((s) => {
-        const href = safeUrl(s.url);
-        const external = href.startsWith("https://") ? 'target="_blank" rel="noopener noreferrer"' : "";
-        return `
-      <a class="social-pill" href="${href}" ${external}>
-        ${ICONS[s.icon] || ICONS.mail}
-        <span>${escapeHtml(s.name)}</span>
-      </a>`;
-      })
-      .join("");
 
     // Stats
     $("statsGrid").innerHTML = data.stats
