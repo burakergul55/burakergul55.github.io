@@ -12,7 +12,7 @@ const PORTFOLIO_DATA = Object.freeze({
   profile: {
     name: "Burak Ergül",
     initials: "BE",
-    avatar: "profil.jpg",
+    avatar: "profil-instagram-final.jpg",
     email: "burakergul@hotmail.com.tr",
     phone: "+90 532 555 20 96",
     whatsapp: "905325552096",
